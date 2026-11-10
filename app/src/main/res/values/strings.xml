@@ -1,0 +1,148 @@
+<resources>
+    <string name="app_name">FridgeChef</string>
+
+    <!-- Common -->
+    <string name="action_add">Add</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="see_recipes">See recipes</string>
+    <string name="undo">Undo</string>
+
+    <!-- Home -->
+    <string name="home_headline">What\'s in your fridge?</string>
+    <string name="home_summary_empty">Your pantry is empty. Scan your fridge or add ingredients to get recipe ideas.</string>
+    <string name="home_summary">%1$d ingredients in your pantry · %2$d recipes you can cook right now</string>
+    <string name="action_scan">Scan my fridge</string>
+    <string name="action_pantry">My pantry</string>
+    <string name="action_find_recipes">Find recipes</string>
+    <string name="action_favourites">Favourites</string>
+    <string name="action_add_recipe">Add my own recipe</string>
+
+    <!-- Scan -->
+    <string name="scan_title">Scan fridge</string>
+    <string name="scan_hint">Take a photo of your open fridge or choose one from your gallery. We\'ll suggest ingredients. Tick the ones that are correct.</string>
+    <string name="scan_take_photo">Take photo</string>
+    <string name="scan_choose_photo">From gallery</string>
+    <string name="scan_preview_description">Photo being scanned for ingredients</string>
+    <string name="scan_results">Detected ingredients</string>
+    <string name="scan_none">No ingredients recognised. Try a closer, well-lit photo or add them manually below.</string>
+    <string name="scan_candidate">%1$s (%2$d%%)</string>
+    <string name="scan_add_selected">Add selected to pantry</string>
+    <string name="scan_added">%1$d new ingredient(s) added to your pantry</string>
+    <string name="scan_nothing_selected">Select at least one ingredient</string>
+    <string name="scan_error">Couldn\'t analyse the image: %1$s</string>
+    <string name="scan_no_camera">No camera app is available</string>
+    <string name="manual_add_hint">Add manually (e.g. eggs, milk)</string>
+
+    <!-- Pantry -->
+    <string name="pantry_title">My pantry</string>
+    <string name="pantry_empty">No ingredients yet. Scan your fridge or type some in above.</string>
+    <string name="pantry_remove">Remove</string>
+    <string name="pantry_removed">Removed %1$s</string>
+    <string name="pantry_clear">Clear all</string>
+    <string name="pantry_clear_confirm">Remove all ingredients from your pantry?</string>
+    <string name="pantry_count">%1$d ingredients</string>
+    <string name="pantry_scan">Scan</string>
+
+    <!-- Recipe list -->
+    <string name="recipes_title">Recipes</string>
+    <string name="favourites_title">Favourite recipes</string>
+    <string name="filter_any_cuisine">Any cuisine</string>
+    <string name="filter_vegetarian">Vegetarian</string>
+    <string name="filter_gluten_free">Gluten-free</string>
+    <string name="filter_halal">Halal-friendly</string>
+    <string name="filter_favourites">Favourites</string>
+    <string name="filter_ready">Ready to cook</string>
+    <string name="recipes_empty">No recipes match these filters.</string>
+    <string name="recipe_meta">%1$s · %2$s · %3$d min</string>
+    <string name="recipe_have_all">You have everything you need!</string>
+    <string name="recipe_have_some">You have %1$d of %2$d ingredients</string>
+    <string name="recipe_missing">Missing: %1$s</string>
+    <string name="favourite_marker">♥</string>
+    <string name="favourite_marker_description">Favourite</string>
+
+    <string-array name="difficulty_filters">
+        <item>Any difficulty</item>
+        <item>Easy</item>
+        <item>Medium</item>
+        <item>Hard</item>
+    </string-array>
+    <string-array name="time_filters">
+        <item>Any time</item>
+        <item>15 min or less</item>
+        <item>30 min or less</item>
+        <item>60 min or less</item>
+    </string-array>
+
+    <!-- Recipe detail -->
+    <string name="detail_ingredients">Ingredients</string>
+    <string name="detail_steps">Steps</string>
+    <string name="detail_reviews">Reviews</string>
+    <string name="detail_no_reviews">No reviews yet. Cook it and tell us what you think!</string>
+    <string name="detail_rating">★ %1$.1f (%2$d reviews)</string>
+    <string name="detail_favourite_add">♡ Favourite</string>
+    <string name="detail_favourite_remove">♥ Favourited</string>
+    <string name="detail_start_cooking">Start cooking</string>
+    <string name="detail_share">Share</string>
+    <string name="detail_write_review">Write a review</string>
+    <string name="detail_delete">Delete recipe</string>
+    <string name="detail_delete_confirm">Delete this recipe permanently?</string>
+    <string name="detail_have">✓  %1$s</string>
+    <string name="detail_staple">✓  %1$s (pantry staple)</string>
+    <string name="detail_missing">✗  %1$s (missing)</string>
+    <string name="detail_step">%1$d.  %2$s</string>
+    <string name="detail_not_found">Recipe not found</string>
+    <string name="share_chooser">Share recipe</string>
+    <string name="share_text">Check out this recipe from FridgeChef: %1$s (%2$s)\n\nIngredients:\n%3$s</string>
+    <string name="share_shopping_list">\n\nI still need to buy:\n%1$s</string>
+
+    <!-- Reviews -->
+    <string name="review_title">How was it?</string>
+    <string name="review_comment_hint">Share your thoughts (optional)</string>
+    <string name="review_save">Save</string>
+    <string name="review_skip">Skip</string>
+    <string name="review_saved">Thanks for your review!</string>
+
+    <!-- Cooking mode -->
+    <string name="cooking_step_counter">Step %1$d of %2$d</string>
+    <string name="cooking_prev">Back</string>
+    <string name="cooking_next">Next</string>
+    <string name="cooking_finish">Finish</string>
+    <string name="cooking_repeat">Repeat</string>
+    <string name="cooking_voice">🎤 Voice</string>
+    <string name="cooking_mute">Mute</string>
+    <string name="cooking_unmute">Unmute</string>
+    <string name="cooking_timer_start">⏱ Start %1$d-min timer</string>
+    <string name="cooking_timer_running">⏱ %1$s left. Tap to cancel</string>
+    <string name="cooking_timer_done">Timer finished!</string>
+    <string name="cooking_gesture_hint">Swipe left or right to change steps · pinch to resize text</string>
+    <string name="cooking_voice_prompt">Say \"next\", \"back\", \"repeat\" or \"start timer\"</string>
+    <string name="cooking_voice_unavailable">Speech recognition isn\'t available on this device</string>
+    <string name="cooking_voice_unknown">Sorry, I didn\'t catch that: \"%1$s\"</string>
+    <string name="cooking_no_timer">This step has no timer</string>
+    <string name="cooking_step_speech">Step %1$d. %2$s</string>
+    <string name="cooking_done_speech">All done! Enjoy your meal.</string>
+
+    <!-- Add recipe -->
+    <string name="add_title">Add recipe</string>
+    <string name="add_name">Recipe name</string>
+    <string name="add_cuisine">Cuisine (e.g. Italian)</string>
+    <string name="add_time">Cook time (minutes)</string>
+    <string name="add_difficulty">Difficulty</string>
+    <string name="add_diet">Dietary tags</string>
+    <string name="add_ingredients">Ingredients (one per line or comma-separated)</string>
+    <string name="add_steps">Steps (one per line)</string>
+    <string name="add_save">Save recipe</string>
+    <string name="add_error_name">Please enter a name</string>
+    <string name="add_error_time">Enter a cook time in minutes</string>
+    <string name="add_error_ingredients">Add at least one ingredient</string>
+    <string name="add_error_steps">Add at least one step</string>
+    <string name="add_saved">Recipe saved</string>
+    <string name="add_default_cuisine">Other</string>
+
+    <string-array name="difficulty_options">
+        <item>Easy</item>
+        <item>Medium</item>
+        <item>Hard</item>
+    </string-array>
+</resources>

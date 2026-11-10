@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ingredient_have">#FF81C784</color>
+    <color name="ingredient_missing">#FFEF9A9A</color>
+    <color name="favourite">#FFF48FB1</color>
+</resources>
