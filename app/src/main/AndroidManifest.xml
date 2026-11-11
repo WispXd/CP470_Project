@@ -7,7 +7,7 @@
         android:name="android.hardware.camera.any"
         android:required="false" />
 
-    <!-- Package visibility (Android 11+) for the camera app, text-to-speech and speech recognition. -->
+    <!-- Package visibility for the camera app, text-to-speech and speech recognition. -->
     <queries>
         <intent>
             <action android:name="android.media.action.IMAGE_CAPTURE" />

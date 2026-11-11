@@ -19,6 +19,13 @@ android {
     }
 
     buildTypes {
+        debug {
+            // Code coverage (JaCoCo) reports:
+            //   gradlew :app:createDebugUnitTestCoverageReport
+            //   gradlew :app:createDebugAndroidTestCoverageReport (needs a device/emulator)
+            enableUnitTestCoverage = true
+            enableAndroidTestCoverage = true
+        }
         release {
             optimization {
                 enable = true
@@ -29,6 +36,10 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
+    }
+    testOptions {
+        // Turns off device animations during instrumented tests so Espresso isn't flaky.
+        animationsDisabled = true
     }
 }
 
@@ -41,6 +52,10 @@ dependencies {
     // On-device ingredient recognition (bundled model, works offline)
     implementation(libs.mlkit.image.labeling)
     testImplementation(libs.junit)
-    androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)
+    androidTestImplementation(libs.test.runner)
+    androidTestImplementation(libs.test.rules)
+    androidTestImplementation(libs.espresso.core)
+    androidTestImplementation(libs.espresso.intents)   // check/stub Intents (camera, share)
+    androidTestImplementation(libs.espresso.contrib)   // RecyclerView actions
 }

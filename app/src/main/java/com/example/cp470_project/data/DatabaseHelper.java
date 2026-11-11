@@ -5,6 +5,9 @@ import android.content.Context;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 
+import androidx.annotation.Nullable;
+import androidx.annotation.VisibleForTesting;
+
 import com.example.cp470_project.model.Recipe;
 
 /**
@@ -54,8 +57,28 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return instance;
     }
 
+    /**
+     * Tests only: replaces the shared instance with a fresh, seeded in-memory database so UI tests
+     * never touch the real data on the device. Every call starts from a clean database.
+     */
+    @VisibleForTesting
+    public static synchronized void useInMemoryDatabaseForTesting(Context context) {
+        // The old instance is not closed: an activity from the previous test may still be finishing.
+        instance = createInMemory(context);
+    }
+
+    /** Tests only: a private in-memory database (name == null), discarded when closed. */
+    @VisibleForTesting
+    static DatabaseHelper createInMemory(Context context) {
+        return new DatabaseHelper(context.getApplicationContext(), null);
+    }
+
     private DatabaseHelper(Context context) {
-        super(context, DB_NAME, null, DB_VERSION);
+        this(context, DB_NAME);
+    }
+
+    private DatabaseHelper(Context context, @Nullable String name) {
+        super(context, name, null, DB_VERSION);
     }
 
     @Override

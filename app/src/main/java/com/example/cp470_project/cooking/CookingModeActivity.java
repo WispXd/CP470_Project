@@ -303,8 +303,7 @@ public class CookingModeActivity extends BaseActivity implements SwipeGestureLis
     }
 
     /**
-     * Uses the system speech recogniser (no RECORD_AUDIO permission needed). Suggestion: for truly
-     * hands-free use, switch to SpeechRecognizer listening continuously (needs RECORD_AUDIO).
+     * Uses the system speech recogniser (no RECORD_AUDIO permission needed).
      */
     private void listenForCommand() {
         voiceGuide.stop();

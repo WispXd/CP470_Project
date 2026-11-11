@@ -24,7 +24,12 @@ public class PantryRepository {
     private final DatabaseHelper helper;
 
     public PantryRepository(Context context) {
-        helper = DatabaseHelper.getInstance(context);
+        this(DatabaseHelper.getInstance(context));
+    }
+
+    /** Lets tests pass in an in-memory database. */
+    PantryRepository(DatabaseHelper helper) {
+        this.helper = helper;
     }
 
     public List<PantryItem> getAll() {

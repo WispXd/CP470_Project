@@ -41,7 +41,12 @@ public class RecipeRepository {
     private final DatabaseHelper helper;
 
     public RecipeRepository(Context context) {
-        helper = DatabaseHelper.getInstance(context);
+        this(DatabaseHelper.getInstance(context));
+    }
+
+    /** Lets tests pass in an in-memory database. */
+    RecipeRepository(DatabaseHelper helper) {
+        this.helper = helper;
     }
 
     public List<Recipe> getAll() {
