@@ -95,6 +95,8 @@ public class CookingModeActivity extends BaseActivity implements SwipeGestureLis
         }
         setUpToolbar(recipe.getName(), true);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        // Leave cooking mode once the end-of-recipe review is saved or skipped (survives rotation).
+        ReviewDialog.setOnClosedListener(this, this::finish);
 
         stepCounter = findViewById(R.id.cooking_step_counter);
         progress = findViewById(R.id.cooking_progress);
@@ -142,6 +144,16 @@ public class CookingModeActivity extends BaseActivity implements SwipeGestureLis
 
         // Only read the step aloud on first launch, not after rotation.
         showStep(stepIndex, savedInstanceState == null);
+    }
+
+    @Override
+    protected int getHelpTextRes() {
+        return R.string.help_cooking;
+    }
+
+    @Override
+    protected int getVersionTextRes() {
+        return R.string.version_cooking;
     }
 
     @Override
@@ -237,7 +249,7 @@ public class CookingModeActivity extends BaseActivity implements SwipeGestureLis
 
     private void finishCooking() {
         voiceGuide.speak(getString(R.string.cooking_done_speech));
-        ReviewDialog.show(this, recipe.getId(), this::finish);
+        ReviewDialog.show(getSupportFragmentManager(), recipe.getId());
     }
 
     // ---- Timer ----

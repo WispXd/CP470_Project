@@ -114,6 +114,16 @@ public class ScanActivity extends BaseActivity {
     }
 
     @Override
+    protected int getHelpTextRes() {
+        return R.string.help_scan;
+    }
+
+    @Override
+    protected int getVersionTextRes() {
+        return R.string.version_scan;
+    }
+
+    @Override
     protected void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
         if (pendingPhotoUri != null) {

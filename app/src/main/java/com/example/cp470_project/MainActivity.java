@@ -45,6 +45,16 @@ public class MainActivity extends BaseActivity {
     }
 
     @Override
+    protected int getHelpTextRes() {
+        return R.string.help_main;
+    }
+
+    @Override
+    protected int getVersionTextRes() {
+        return R.string.version_main;
+    }
+
+    @Override
     protected void onResume() {
         super.onResume();
         List<String> pantry = pantryRepository.getNames();

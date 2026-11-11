@@ -64,6 +64,16 @@ public class PantryActivity extends BaseActivity implements PantryAdapter.Listen
     }
 
     @Override
+    protected int getHelpTextRes() {
+        return R.string.help_pantry;
+    }
+
+    @Override
+    protected int getVersionTextRes() {
+        return R.string.version_pantry;
+    }
+
+    @Override
     protected void onResume() {
         super.onResume();
         refresh();

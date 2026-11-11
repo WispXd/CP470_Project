@@ -49,6 +49,7 @@ dependencies {
     implementation(libs.constraintlayout)
     implementation(libs.material)
     implementation(libs.recyclerview)
+    implementation(libs.fragment)   // ReviewDialog is a DialogFragment
     // On-device ingredient recognition (bundled model, works offline)
     implementation(libs.mlkit.image.labeling)
     testImplementation(libs.junit)

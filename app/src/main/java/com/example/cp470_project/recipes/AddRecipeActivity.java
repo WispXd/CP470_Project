@@ -62,6 +62,16 @@ public class AddRecipeActivity extends BaseActivity {
         findViewById(R.id.btn_save_recipe).setOnClickListener(v -> save());
     }
 
+    @Override
+    protected int getHelpTextRes() {
+        return R.string.help_add_recipe;
+    }
+
+    @Override
+    protected int getVersionTextRes() {
+        return R.string.version_add_recipe;
+    }
+
     private static String text(TextInputEditText input) {
         return input.getText() == null ? "" : input.getText().toString().trim();
     }

@@ -78,8 +78,20 @@ public class RecipeDetailActivity extends BaseActivity {
         favouriteButton.setOnClickListener(v -> toggleFavourite());
         findViewById(R.id.btn_share).setOnClickListener(v -> share());
         findViewById(R.id.btn_write_review).setOnClickListener(v ->
-                ReviewDialog.show(this, recipeId, this::loadReviews));
+                ReviewDialog.show(getSupportFragmentManager(), recipeId));
+        // Registered on every onCreate, so it still works after rotation.
+        ReviewDialog.setOnClosedListener(this, this::loadReviews);
         deleteButton.setOnClickListener(v -> confirmDelete());
+    }
+
+    @Override
+    protected int getHelpTextRes() {
+        return R.string.help_recipe_detail;
+    }
+
+    @Override
+    protected int getVersionTextRes() {
+        return R.string.version_recipe_detail;
     }
 
     @Override

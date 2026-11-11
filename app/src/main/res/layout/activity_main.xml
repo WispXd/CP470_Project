@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
@@ -43,7 +44,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:minHeight="64dp"
-                android:text="@string/action_scan" />
+                android:text="@string/action_scan"
+                app:icon="@drawable/ic_scan"
+                app:iconPadding="12dp"
+                app:iconSize="28dp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_pantry"
@@ -52,7 +56,9 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:minHeight="56dp"
-                android:text="@string/action_pantry" />
+                android:text="@string/action_pantry"
+                app:icon="@drawable/ic_pantry"
+                app:iconPadding="12dp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_recipes"
@@ -61,7 +67,9 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:minHeight="56dp"
-                android:text="@string/action_find_recipes" />
+                android:text="@string/action_find_recipes"
+                app:icon="@drawable/ic_recipes"
+                app:iconPadding="12dp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_favourites"
@@ -70,7 +78,9 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:minHeight="56dp"
-                android:text="@string/action_favourites" />
+                android:text="@string/action_favourites"
+                app:icon="@drawable/ic_favourite"
+                app:iconPadding="12dp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_add_recipe"
@@ -79,7 +89,9 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:minHeight="56dp"
-                android:text="@string/action_add_recipe" />
+                android:text="@string/action_add_recipe"
+                app:icon="@drawable/ic_add"
+                app:iconPadding="12dp" />
         </LinearLayout>
     </ScrollView>
 </LinearLayout>

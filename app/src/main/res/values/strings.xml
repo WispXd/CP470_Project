@@ -1,4 +1,9 @@
-<resources>
+<!--
+    Default strings: British English (en-GB). values-en-rUS/strings.xml overrides only the strings
+    that are spelled differently in American English. tools:locale tells lint the default is English,
+    so the US folder is treated as a regional variant rather than a full translation.
+-->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <string name="app_name">FridgeChef</string>
 
     <!-- Common -->
@@ -145,4 +150,38 @@
         <item>Medium</item>
         <item>Hard</item>
     </string-array>
+
+    <!-- Toolbar menu -->
+    <string name="menu_scan">Scan</string>
+    <string name="menu_pantry">Pantry</string>
+    <string name="menu_recipes">Recipes</string>
+    <string name="menu_help">Help</string>
+
+    <!-- Help dialog -->
+    <string name="authors" translatable="false">Ethan Liu, Max Shu</string>
+    <string name="help_title">Help</string>
+    <string name="help_ok">Got it</string>
+    <string name="help_authors">Authors: %1$s</string>
+    <!-- %1$s = authors line, %2$s = version line, %3$s = how to use this screen -->
+    <string name="help_message">%1$s\n%2$s\n\n%3$s</string>
+
+    <!-- Version of each activity, shown in its Help dialog -->
+    <string name="version_default">Version 1.0</string>
+    <string name="version_main">Version 1.0</string>
+    <string name="version_scan">Version 1.0</string>
+    <string name="version_pantry">Version 1.0</string>
+    <string name="version_recipe_list">Version 1.0</string>
+    <string name="version_recipe_detail">Version 1.0</string>
+    <string name="version_add_recipe">Version 1.0</string>
+    <string name="version_cooking">Version 1.0</string>
+
+    <!-- How to use each screen (Help dialog) -->
+    <string name="help_default">Use the toolbar icons to jump to Scan, Pantry or Recipes from any screen. Tap the back arrow to return to the previous screen.</string>
+    <string name="help_main">This is the home screen. Tap an icon to open a section:\n\n• Scan my fridge: take or choose a photo and the app will recognise the ingredients.\n• My pantry: see and edit the ingredients you have.\n• Find recipes: recipes ranked by how many of their ingredients you already have.\n• Favourites: recipes you have marked with ♥.\n• Add my own recipe: save a recipe of your own.\n\nThe icons in the toolbar take you to Scan, Pantry and Recipes from any screen.</string>
+    <string name="help_scan">1. Tap Take photo to photograph your open fridge, or From gallery to pick an existing photo.\n2. Wait a moment while the app recognises the ingredients.\n3. Tick the ingredients that are correct, then tap Add selected to pantry.\n\nIf something wasn\'t recognised, type it in the box at the bottom (e.g. eggs, milk) and tap Add. Bright, close-up photos give the best results.</string>
+    <string name="help_pantry">Type one or more ingredients separated by commas (e.g. eggs, milk) and tap Add.\n\nTap Remove next to an item to delete it, or Undo on the message that appears to bring it back. Clear all empties the pantry after asking you to confirm.\n\nUse Scan to add ingredients from a photo, or Recipes to see what you can cook. Salt, pepper, oil and water are always assumed to be in your kitchen.</string>
+    <string name="help_recipe_list">Recipes you can make with your ingredients are listed first. The bar on each card shows how many ingredients you have, and \"Missing\" lists what you would need to buy.\n\nUse the drop-downs to filter by cuisine, difficulty and cooking time, and the chips for Ready to cook, Favourites, Vegetarian, Gluten-free and Halal-friendly.\n\nTap a recipe to open it, or tap + to add your own.</string>
+    <string name="help_recipe_detail">✓ marks ingredients you have and ✗ marks the ones you are missing.\n\n• Start cooking: opens hands-free, step-by-step cooking mode.\n• ♡ Favourite: saves the recipe to your favourites.\n• Share: sends the recipe, plus a shopping list of missing ingredients, to another app.\n• Write a review: rate the recipe and share your thoughts.\n\nRecipes you added yourself can be deleted with the button at the bottom.</string>
+    <string name="help_add_recipe">Enter a name and a cook time in minutes (both required). Cuisine is optional (e.g. Italian) and difficulty defaults to Easy. Tick any dietary tags that apply.\n\nList the ingredients one per line or separated by commas, and the steps one per line. If a step mentions a time, such as \"simmer for 10 minutes\", cooking mode will offer a timer for it.\n\nTap Save recipe when you are done.</string>
+    <string name="help_cooking">Each step is read aloud. Move between steps with Next and Back, or swipe left (next) and right (back) on the step text. Pinch the text to make it bigger or smaller.\n\n• Repeat: hear the step again.\n• Mute: turn the voice off or on.\n• Timer: appears when a step mentions a time. It keeps running if you move to another step.\n• 🎤 Voice: say \"next\", \"back\", \"repeat\", \"start timer\" or \"stop\".\n\nThe screen stays on while you cook. Tap Finish on the last step to rate the recipe.</string>
 </resources>

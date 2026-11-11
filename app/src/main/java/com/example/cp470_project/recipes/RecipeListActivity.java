@@ -111,6 +111,16 @@ public class RecipeListActivity extends BaseActivity {
     }
 
     @Override
+    protected int getHelpTextRes() {
+        return R.string.help_recipe_list;
+    }
+
+    @Override
+    protected int getVersionTextRes() {
+        return R.string.version_recipe_list;
+    }
+
+    @Override
     protected void onResume() {
         super.onResume();
         // Reload every time: favourites, pantry or recipes may have changed on another screen.
