@@ -13,6 +13,7 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.DialogFragment;
+import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentActivity;
 import androidx.fragment.app.FragmentManager;
 
@@ -54,6 +55,15 @@ public class ReviewDialog extends DialogFragment {
     public static void setOnClosedListener(@NonNull FragmentActivity activity, @NonNull Runnable onClosed) {
         activity.getSupportFragmentManager().setFragmentResultListener(
                 REQUEST_KEY, activity, (requestKey, result) -> onClosed.run());
+    }
+
+    /**
+     * Same as {@link #setOnClosedListener(FragmentActivity, Runnable)}, for a fragment that showed the
+     * dialog with {@code show(getParentFragmentManager(), id)}. Call from the fragment's onCreate().
+     */
+    public static void setOnClosedListener(@NonNull Fragment fragment, @NonNull Runnable onClosed) {
+        fragment.getParentFragmentManager().setFragmentResultListener(
+                REQUEST_KEY, fragment, (requestKey, result) -> onClosed.run());
     }
 
     @NonNull

@@ -86,16 +86,26 @@
         </com.google.android.material.chip.ChipGroup>
     </HorizontalScrollView>
 
+    <!-- Shown while LoadRecipesTask (an AsyncTask) reads the database. -->
+    <com.google.android.material.progressindicator.LinearProgressIndicator
+        android:id="@+id/recipe_loading"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:indeterminate="true"
+        android:visibility="gone" />
+
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1">
 
-        <androidx.recyclerview.widget.RecyclerView
+        <ListView
             android:id="@+id/recipe_list"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:clipToPadding="false"
+            android:divider="@null"
+            android:dividerHeight="0dp"
             android:paddingBottom="88dp"
             tools:listitem="@layout/item_recipe" />
 

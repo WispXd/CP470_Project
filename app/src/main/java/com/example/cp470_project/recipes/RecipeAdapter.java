@@ -1,14 +1,11 @@
 package com.example.cp470_project.recipes;
 
-import android.annotation.SuppressLint;
 import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.BaseAdapter;
 import android.widget.TextView;
-
-import androidx.annotation.NonNull;
-import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.cp470_project.R;
 import com.example.cp470_project.model.Recipe;
@@ -18,38 +15,51 @@ import com.google.android.material.progressindicator.LinearProgressIndicator;
 import java.util.ArrayList;
 import java.util.List;
 
-class RecipeAdapter extends RecyclerView.Adapter<RecipeAdapter.ViewHolder> {
-
-    interface Listener {
-        void onRecipeClick(Recipe recipe);
-    }
+/** Fills the recipe ListView: one card per recipe, with how many ingredients you already have. */
+class RecipeAdapter extends BaseAdapter {
 
     private final List<RecipeMatch> items = new ArrayList<>();
-    private final Listener listener;
 
-    RecipeAdapter(Listener listener) {
-        this.listener = listener;
-    }
-
-    @SuppressLint("NotifyDataSetChanged")
     void submit(List<RecipeMatch> matches) {
         items.clear();
         items.addAll(matches);
         notifyDataSetChanged();
     }
 
-    @NonNull
     @Override
-    public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_recipe, parent, false);
-        return new ViewHolder(view);
+    public int getCount() {
+        return items.size();
     }
 
     @Override
-    public void onBindViewHolder(@NonNull ViewHolder h, int position) {
-        RecipeMatch match = items.get(position);
+    public RecipeMatch getItem(int position) {
+        return items.get(position);
+    }
+
+    @Override
+    public long getItemId(int position) {
+        return items.get(position).getRecipe().getId();
+    }
+
+    @Override
+    public boolean hasStableIds() {
+        return true;
+    }
+
+    @Override
+    public View getView(int position, View convertView, ViewGroup parent) {
+        ViewHolder h;
+        if (convertView == null) {
+            convertView = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_recipe, parent, false);
+            h = new ViewHolder(convertView);
+            convertView.setTag(h);
+        } else {
+            h = (ViewHolder) convertView.getTag();
+        }
+
+        RecipeMatch match = getItem(position);
         Recipe recipe = match.getRecipe();
-        Context context = h.itemView.getContext();
+        Context context = parent.getContext();
 
         h.name.setText(recipe.getName());
         h.favourite.setVisibility(recipe.isFavourite() ? View.VISIBLE : View.GONE);
@@ -72,16 +82,11 @@ class RecipeAdapter extends RecyclerView.Adapter<RecipeAdapter.ViewHolder> {
             h.missing.setText(context.getString(R.string.recipe_missing,
                     RecipeFormatter.joinDisplay(match.getMissing(), ", ")));
         }
-
-        h.itemView.setOnClickListener(v -> listener.onRecipeClick(recipe));
+        return convertView;
     }
 
-    @Override
-    public int getItemCount() {
-        return items.size();
-    }
-
-    static class ViewHolder extends RecyclerView.ViewHolder {
+    /** Remembers a row's views so ListView can reuse rows without calling findViewById again. */
+    private static class ViewHolder {
         final TextView name;
         final TextView favourite;
         final TextView meta;
@@ -91,7 +96,6 @@ class RecipeAdapter extends RecyclerView.Adapter<RecipeAdapter.ViewHolder> {
         final TextView missing;
 
         ViewHolder(View v) {
-            super(v);
             name = v.findViewById(R.id.recipe_name);
             favourite = v.findViewById(R.id.recipe_favourite);
             meta = v.findViewById(R.id.recipe_meta);

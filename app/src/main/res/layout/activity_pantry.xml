@@ -42,12 +42,20 @@
             android:text="@string/action_add" />
     </LinearLayout>
 
+    <!-- Shown while LoadPantryTask (an AsyncTask) reads the database. -->
+    <com.google.android.material.progressindicator.LinearProgressIndicator
+        android:id="@+id/pantry_loading"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:indeterminate="true"
+        android:visibility="gone" />
+
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1">
 
-        <androidx.recyclerview.widget.RecyclerView
+        <ListView
             android:id="@+id/pantry_list"
             android:layout_width="match_parent"
             android:layout_height="match_parent"

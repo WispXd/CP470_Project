@@ -91,10 +91,16 @@ public abstract class BaseActivity extends AppCompatActivity {
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.main_menu, menu);
-        // Hide the shortcut to the screen we're already on.
-        menu.findItem(R.id.menu_scan).setVisible(!(this instanceof ScanActivity));
-        menu.findItem(R.id.menu_pantry).setVisible(!(this instanceof PantryActivity));
-        menu.findItem(R.id.menu_recipes).setVisible(!(this instanceof RecipeListActivity));
+        // Hide the shortcut to the screen we're already on, and all of them before sign-in.
+        boolean shortcuts = showsAppShortcuts();
+        menu.findItem(R.id.menu_scan).setVisible(shortcuts && !(this instanceof ScanActivity));
+        menu.findItem(R.id.menu_pantry).setVisible(shortcuts && !(this instanceof PantryActivity));
+        menu.findItem(R.id.menu_recipes).setVisible(shortcuts && !(this instanceof RecipeListActivity));
+        return true;
+    }
+
+    /** Whether the toolbar shows the Scan / Pantry / Recipes shortcuts. Login screens return false. */
+    protected boolean showsAppShortcuts() {
         return true;
     }
 

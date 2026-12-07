@@ -89,6 +89,36 @@ public class PantryRepository {
         return added;
     }
 
+    /** @return the item, or null if it no longer exists. */
+    public PantryItem getById(long id) {
+        try (Cursor c = helper.getReadableDatabase().query(T_PANTRY, null, C_ID + " = ?",
+                new String[]{String.valueOf(id)}, null, null, null)) {
+            if (!c.moveToFirst()) {
+                return null;
+            }
+            return new PantryItem(c.getLong(c.getColumnIndexOrThrow(C_ID)),
+                    c.getString(c.getColumnIndexOrThrow(C_NAME)),
+                    c.getLong(c.getColumnIndexOrThrow(C_ADDED_AT)));
+        }
+    }
+
+    /**
+     * Changes an ingredient's name (e.g. fixing a scan that said "bell pepper" for a chilli).
+     *
+     * @return false if the new name is blank or another pantry item already has it.
+     */
+    public boolean rename(long id, String newName) {
+        String normalized = Ingredients.normalize(newName);
+        if (normalized.isEmpty()) {
+            return false;
+        }
+        ContentValues v = new ContentValues();
+        v.put(C_NAME, normalized);
+        // Names are UNIQUE: CONFLICT_IGNORE turns a duplicate into "0 rows changed" instead of a crash.
+        return helper.getWritableDatabase().updateWithOnConflict(T_PANTRY, v, C_ID + " = ?",
+                new String[]{String.valueOf(id)}, SQLiteDatabase.CONFLICT_IGNORE) > 0;
+    }
+
     public void delete(long id) {
         helper.getWritableDatabase().delete(T_PANTRY, C_ID + " = ?", new String[]{String.valueOf(id)});
     }

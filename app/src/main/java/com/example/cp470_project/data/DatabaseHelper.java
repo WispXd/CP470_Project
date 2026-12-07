@@ -18,17 +18,19 @@ import com.example.cp470_project.model.Recipe;
  * recipe_ingredients(_id, recipe_id -> recipes, position, name)
  * recipe_steps(_id, recipe_id -> recipes, position, text)
  * reviews(_id, recipe_id -> recipes, rating, comment, created_at)
+ * scans(_id, created_at, detected, added)   (version 2: scan history; lists are one name per line)
  */
 public class DatabaseHelper extends SQLiteOpenHelper {
 
     private static final String DB_NAME = "fridgechef.db";
-    private static final int DB_VERSION = 1;
+    private static final int DB_VERSION = 2;
 
     public static final String T_PANTRY = "pantry";
     public static final String T_RECIPES = "recipes";
     public static final String T_INGREDIENTS = "recipe_ingredients";
     public static final String T_STEPS = "recipe_steps";
     public static final String T_REVIEWS = "reviews";
+    public static final String T_SCANS = "scans";
 
     public static final String C_ID = "_id";
     public static final String C_NAME = "name";
@@ -47,6 +49,8 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public static final String C_RATING = "rating";
     public static final String C_COMMENT = "comment";
     public static final String C_CREATED_AT = "created_at";
+    public static final String C_DETECTED = "detected";
+    public static final String C_ADDED = "added";
 
     private static DatabaseHelper instance;
 
@@ -125,14 +129,31 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 + C_COMMENT + " TEXT, "
                 + C_CREATED_AT + " INTEGER NOT NULL)");
 
+        createScansTable(db);
+
         for (Recipe recipe : SeedData.recipes()) {
             insertRecipe(db, recipe);
         }
     }
 
+    /** Scan history, added in database version 2. */
+    private static void createScansTable(SQLiteDatabase db) {
+        db.execSQL("CREATE TABLE " + T_SCANS + " ("
+                + C_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + C_CREATED_AT + " INTEGER NOT NULL, "
+                + C_DETECTED + " TEXT NOT NULL DEFAULT '', "
+                + C_ADDED + " TEXT NOT NULL DEFAULT '')");
+    }
+
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        // Prototype strategy: rebuild. Replace with real migrations before release.
+        if (oldVersion == 1) {
+            // Version 2 only adds scan history, so keep the user's pantry, recipes and reviews.
+            createScansTable(db);
+            return;
+        }
+        // Unknown older version: rebuild from scratch.
+        db.execSQL("DROP TABLE IF EXISTS " + T_SCANS);
         db.execSQL("DROP TABLE IF EXISTS " + T_REVIEWS);
         db.execSQL("DROP TABLE IF EXISTS " + T_STEPS);
         db.execSQL("DROP TABLE IF EXISTS " + T_INGREDIENTS);

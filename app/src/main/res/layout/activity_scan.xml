@@ -53,6 +53,15 @@
                     android:text="@string/scan_choose_photo" />
             </LinearLayout>
 
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_scan_history"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:text="@string/scan_history"
+                app:icon="@drawable/ic_history" />
+
             <ImageView
                 android:id="@+id/scan_preview"
                 android:layout_width="match_parent"

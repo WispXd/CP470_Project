@@ -13,7 +13,49 @@
     <string name="see_recipes">See recipes</string>
     <string name="undo">Undo</string>
 
+    <!-- Accounts: login, sign-up, profile -->
+    <string name="login_title">Sign in</string>
+    <string name="login_headline">Welcome to FridgeChef</string>
+    <string name="login_subtitle">Sign in to keep your pantry, favourites and reviews.</string>
+    <string name="login_button">Sign in</string>
+    <string name="login_go_register">New here? Create an account</string>
+    <string name="login_demo_hint">Just trying it out? Use the demo account (username: demo, password: demo1234).</string>
+    <string name="login_use_demo">Use demo account</string>
+    <string name="login_error_wrong">Incorrect username or password</string>
+
+    <string name="register_title">Create account</string>
+    <string name="register_button">Create account</string>
+    <string name="register_error_taken">That username is already taken</string>
+    <string name="register_done">Account created. Welcome!</string>
+
+    <string name="auth_username">Username</string>
+    <string name="auth_username_rules">Username (letters, numbers, . or _)</string>
+    <string name="auth_password">Password</string>
+    <string name="auth_password_rules">Password (at least 6 characters)</string>
+    <string name="auth_confirm_password">Confirm password</string>
+    <string name="auth_display_name">Your name (optional)</string>
+    <string name="auth_email_optional">Email (optional)</string>
+    <string name="auth_error_username_empty">Enter a username</string>
+    <string name="auth_error_username_length">Use %1$d to %2$d characters</string>
+    <string name="auth_error_username_chars">Only letters, numbers, dots and underscores</string>
+    <string name="auth_error_password_empty">Enter a password</string>
+    <string name="auth_error_password_short">Use at least %1$d characters</string>
+    <string name="auth_error_confirm_empty">Type your password again</string>
+    <string name="auth_error_passwords_different">Passwords don\'t match</string>
+    <string name="auth_error_email">Enter a valid email address</string>
+
+    <string name="profile_title">My account</string>
+    <string name="profile_username">Signed in as %1$s</string>
+    <string name="profile_since">Member since %1$s</string>
+    <string name="profile_save">Save changes</string>
+    <string name="profile_saved">Profile saved</string>
+    <string name="profile_logout">Sign out</string>
+    <string name="profile_logged_out">Signed out</string>
+    <string name="profile_delete">Delete account</string>
+    <string name="profile_delete_confirm">Delete your account? You won\'t be able to sign in with it again.</string>
+
     <!-- Home -->
+    <string name="home_greeting">Hi, %1$s!</string>
     <string name="home_headline">What\'s in your fridge?</string>
     <string name="home_summary_empty">Your pantry is empty. Scan your fridge or add ingredients to get recipe ideas.</string>
     <string name="home_summary">%1$d ingredients in your pantry · %2$d recipes you can cook right now</string>
@@ -22,6 +64,7 @@
     <string name="action_find_recipes">Find recipes</string>
     <string name="action_favourites">Favourites</string>
     <string name="action_add_recipe">Add my own recipe</string>
+    <string name="action_account">My account</string>
 
     <!-- Scan -->
     <string name="scan_title">Scan fridge</string>
@@ -39,11 +82,62 @@
     <string name="scan_no_camera">No camera app is available</string>
     <string name="manual_add_hint">Add manually (e.g. eggs, milk)</string>
 
+    <!-- Scan history -->
+    <string name="scan_history">History</string>
+    <string name="history_title">Scan history</string>
+    <string name="history_empty">No scans yet. Take or choose a photo on the Scan screen and it will appear here.</string>
+    <string name="history_clear">Clear history</string>
+    <string name="history_new_scan">New scan</string>
+    <string name="history_nothing_found">Nothing recognised</string>
+    <string name="history_summary">%1$d found · %2$d added · %3$s</string>
+    <plurals name="history_count">
+        <item quantity="one">%d scan</item>
+        <item quantity="other">%d scans</item>
+    </plurals>
+    <string name="history_clear_title">Clear scan history?</string>
+    <plurals name="history_clear_message">
+        <item quantity="one">Delete your %d scan? Your pantry stays as it is.</item>
+        <item quantity="other">Delete all %d scans? Your pantry stays as it is.</item>
+    </plurals>
+    <string name="history_cleared">Scan history cleared</string>
+    <string name="history_already_empty">Your scan history is already empty</string>
+    <string name="scan_detail_found">Recognised ingredients</string>
+    <string name="scan_detail_summary">%1$d recognised · %2$d added to your pantry</string>
+    <string name="scan_detail_added">✓  %1$s (added)</string>
+    <string name="scan_detail_not_added">•  %1$s</string>
+    <string name="scan_detail_add_all">Add all to pantry</string>
+    <string name="scan_detail_delete">Delete this scan</string>
+    <string name="scan_detail_deleted">Scan deleted</string>
+
     <!-- Pantry -->
     <string name="pantry_title">My pantry</string>
     <string name="pantry_empty">No ingredients yet. Scan your fridge or type some in above.</string>
     <string name="pantry_remove">Remove</string>
     <string name="pantry_removed">Removed %1$s</string>
+    <plurals name="pantry_added">
+        <item quantity="one">%d ingredient added</item>
+        <item quantity="other">%d ingredients added</item>
+    </plurals>
+    <string name="pantry_already_there">Those are already in your pantry</string>
+
+    <!-- Pantry ingredient details -->
+    <string name="pantry_item_title">Ingredient</string>
+    <string name="pantry_item_added">Added %1$s</string>
+    <string name="pantry_item_unused">Not used in any recipe yet</string>
+    <plurals name="pantry_item_used_in">
+        <item quantity="one">Used in %d recipe</item>
+        <item quantity="other">Used in %d recipes</item>
+    </plurals>
+    <string name="pantry_item_recipe_row">%1$s  ›</string>
+    <string name="pantry_item_rename">Rename</string>
+    <string name="pantry_item_not_found">That ingredient is no longer in your pantry</string>
+    <string name="pantry_rename_title">Rename ingredient</string>
+    <string name="pantry_rename_message">Fix a name the scanner got wrong, e.g. \"bell pepper\" to \"chilli\".</string>
+    <string name="pantry_rename_hint">New name</string>
+    <string name="pantry_rename_save">Save</string>
+    <string name="pantry_rename_error_empty">Enter a name</string>
+    <string name="pantry_rename_error_duplicate">That ingredient is already in your pantry</string>
+    <string name="pantry_renamed">Ingredient renamed</string>
     <string name="pantry_clear">Clear all</string>
     <string name="pantry_clear_confirm">Remove all ingredients from your pantry?</string>
     <string name="pantry_count">%1$d ingredients</string>
@@ -79,6 +173,8 @@
         <item>60 min or less</item>
     </string-array>
 
+    <string name="recipes_pick_one">Pick a recipe to see it here.</string>
+
     <!-- Recipe detail -->
     <string name="detail_ingredients">Ingredients</string>
     <string name="detail_steps">Steps</string>
@@ -97,6 +193,9 @@
     <string name="detail_missing">✗  %1$s (missing)</string>
     <string name="detail_step">%1$d.  %2$s</string>
     <string name="detail_not_found">Recipe not found</string>
+    <string name="detail_deleted">Recipe deleted</string>
+    <string name="detail_favourite_added">Added to favourites</string>
+    <string name="detail_favourite_removed">Removed from favourites</string>
     <string name="share_chooser">Share recipe</string>
     <string name="share_text">Check out this recipe from FridgeChef: %1$s (%2$s)\n\nIngredients:\n%3$s</string>
     <string name="share_shopping_list">\n\nI still need to buy:\n%1$s</string>
@@ -174,14 +273,24 @@
     <string name="version_recipe_detail">Version 1.0</string>
     <string name="version_add_recipe">Version 1.0</string>
     <string name="version_cooking">Version 1.0</string>
+    <string name="version_pantry_item">Version 1.0</string>
+    <string name="version_history">Version 1.0</string>
+    <string name="version_login">Version 1.0</string>
+    <string name="version_register">Version 1.0</string>
+    <string name="version_profile">Version 1.0</string>
 
     <!-- How to use each screen (Help dialog) -->
     <string name="help_default">Use the toolbar icons to jump to Scan, Pantry or Recipes from any screen. Tap the back arrow to return to the previous screen.</string>
-    <string name="help_main">This is the home screen. Tap an icon to open a section:\n\n• Scan my fridge: take or choose a photo and the app will recognise the ingredients.\n• My pantry: see and edit the ingredients you have.\n• Find recipes: recipes ranked by how many of their ingredients you already have.\n• Favourites: recipes you have marked with ♥.\n• Add my own recipe: save a recipe of your own.\n\nThe icons in the toolbar take you to Scan, Pantry and Recipes from any screen.</string>
-    <string name="help_scan">1. Tap Take photo to photograph your open fridge, or From gallery to pick an existing photo.\n2. Wait a moment while the app recognises the ingredients.\n3. Tick the ingredients that are correct, then tap Add selected to pantry.\n\nIf something wasn\'t recognised, type it in the box at the bottom (e.g. eggs, milk) and tap Add. Bright, close-up photos give the best results.</string>
-    <string name="help_pantry">Type one or more ingredients separated by commas (e.g. eggs, milk) and tap Add.\n\nTap Remove next to an item to delete it, or Undo on the message that appears to bring it back. Clear all empties the pantry after asking you to confirm.\n\nUse Scan to add ingredients from a photo, or Recipes to see what you can cook. Salt, pepper, oil and water are always assumed to be in your kitchen.</string>
-    <string name="help_recipe_list">Recipes you can make with your ingredients are listed first. The bar on each card shows how many ingredients you have, and \"Missing\" lists what you would need to buy.\n\nUse the drop-downs to filter by cuisine, difficulty and cooking time, and the chips for Ready to cook, Favourites, Vegetarian, Gluten-free and Halal-friendly.\n\nTap a recipe to open it, or tap + to add your own.</string>
+    <string name="help_main">This is the home screen. Tap an icon to open a section:\n\n• Scan my fridge: take or choose a photo and the app will recognise the ingredients.\n• My pantry: see and edit the ingredients you have.\n• Find recipes: recipes ranked by how many of their ingredients you already have.\n• Favourites: recipes you have marked with ♥.\n• Add my own recipe: save a recipe of your own.\n• My account: edit your name and email, or sign out.\n\nThe icons in the toolbar take you to Scan, Pantry and Recipes from any screen.</string>
+    <string name="help_scan">1. Tap Take photo to photograph your open fridge, or From gallery to pick an existing photo.\n2. Wait a moment while the app recognises the ingredients.\n3. Tick the ingredients that are correct, then tap Add selected to pantry.\n\nIf something wasn\'t recognised, type it in the box at the bottom (e.g. eggs, milk) and tap Add. Bright, close-up photos give the best results.\n\nEvery photo you scan is saved. Tap History to see past scans.</string>
+    <string name="help_pantry">Type one or more ingredients separated by commas (e.g. eggs, milk) and tap Add.\n\nTap an ingredient to see when you added it and which recipes use it, or to rename it. Tap Remove next to an item to delete it, or Undo on the message that appears to bring it back. Clear all empties the pantry after asking you to confirm.\n\nUse Scan to add ingredients from a photo, or Recipes to see what you can cook. Salt, pepper, oil and water are always assumed to be in your kitchen.</string>
+    <string name="help_recipe_list">Recipes you can make with your ingredients are listed first. The bar on each card shows how many ingredients you have, and \"Missing\" lists what you would need to buy.\n\nUse the drop-downs to filter by cuisine, difficulty and cooking time, and the chips for Ready to cook, Favourites, Vegetarian, Gluten-free and Halal-friendly.\n\nTap a recipe to open it, or tap + to add your own. On a tablet the recipe opens beside the list.</string>
     <string name="help_recipe_detail">✓ marks ingredients you have and ✗ marks the ones you are missing.\n\n• Start cooking: opens hands-free, step-by-step cooking mode.\n• ♡ Favourite: saves the recipe to your favourites.\n• Share: sends the recipe, plus a shopping list of missing ingredients, to another app.\n• Write a review: rate the recipe and share your thoughts.\n\nRecipes you added yourself can be deleted with the button at the bottom.</string>
     <string name="help_add_recipe">Enter a name and a cook time in minutes (both required). Cuisine is optional (e.g. Italian) and difficulty defaults to Easy. Tick any dietary tags that apply.\n\nList the ingredients one per line or separated by commas, and the steps one per line. If a step mentions a time, such as \"simmer for 10 minutes\", cooking mode will offer a timer for it.\n\nTap Save recipe when you are done.</string>
     <string name="help_cooking">Each step is read aloud. Move between steps with Next and Back, or swipe left (next) and right (back) on the step text. Pinch the text to make it bigger or smaller.\n\n• Repeat: hear the step again.\n• Mute: turn the voice off or on.\n• Timer: appears when a step mentions a time. It keeps running if you move to another step.\n• 🎤 Voice: say \"next\", \"back\", \"repeat\", \"start timer\" or \"stop\".\n\nThe screen stays on while you cook. Tap Finish on the last step to rate the recipe.</string>
+    <string name="help_login">Enter your username and password, then tap Sign in. You stay signed in until you sign out from My account.\n\nNo account yet? Tap Create account. To try the app straight away, tap Use demo account.\n\nThis is a demonstration: accounts are saved only on this device.</string>
+    <string name="help_register">Choose a username of 3 to 20 letters, numbers, dots or underscores, and a password of at least 6 characters. Type the password twice to make sure it is right.\n\nYour name and email are optional. You can change them later in My account.</string>
+    <string name="help_profile">Change your name or email and tap Save changes.\n\nSign out returns you to the sign-in screen. Delete account removes your account from this device after asking you to confirm.</string>
+    <string name="help_pantry_item">This screen shows one ingredient from your pantry: when you added it and every recipe that uses it. Tap a recipe to open it.\n\n• Rename: fix a name the scanner got wrong. You can\'t use a name that is already in your pantry.\n• Remove: takes the ingredient out of your pantry.</string>
+    <string name="help_history">Every photo you scan is listed here, newest first, with what was recognised and how much you added to your pantry.\n\nTap a scan to see all its ingredients. From there, Add all to pantry adds everything it found, and Delete this scan removes it.\n\nClear history deletes every scan after asking you to confirm. Your pantry is not changed. New scan takes you back to the camera.</string>
 </resources>

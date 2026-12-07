@@ -30,8 +30,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.CP470_Project">
 
+        <!-- Sign-in comes first; it skips straight to MainActivity if already signed in. -->
         <activity
-            android:name=".MainActivity"
+            android:name=".auth.LoginActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -40,15 +41,34 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".auth.RegisterActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".auth.ProfileActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
 
         <activity
             android:name=".scan.ScanActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
+            android:name=".scan.ScanHistoryActivity"
+            android:exported="false" />
+        <activity
             android:name=".pantry.PantryActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".pantry.PantryItemActivity"
+            android:exported="false" />
         <activity
             android:name=".recipes.RecipeListActivity"
             android:exported="false" />

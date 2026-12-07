@@ -2,7 +2,9 @@ package com.example.cp470_project.scan;
 
 import android.content.ActivityNotFoundException;
 import android.graphics.Bitmap;
+import android.content.Intent;
 import android.net.Uri;
+import android.os.AsyncTask;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -21,6 +23,7 @@ import com.example.cp470_project.BaseActivity;
 import com.example.cp470_project.R;
 import com.example.cp470_project.data.PantryRepository;
 import com.example.cp470_project.data.RecipeRepository;
+import com.example.cp470_project.data.ScanHistoryRepository;
 import com.example.cp470_project.logic.Ingredients;
 import com.example.cp470_project.recipes.RecipeListActivity;
 import com.google.android.material.button.MaterialButton;
@@ -32,6 +35,7 @@ import com.google.android.material.textfield.TextInputEditText;
 
 import java.io.File;
 import java.io.IOException;
+import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
@@ -41,15 +45,25 @@ import java.util.concurrent.Executors;
  * Lets the user photograph their fridge (or pick a photo), runs on-device ingredient detection and
  * adds the confirmed ingredients to the pantry. Uses the system camera app via TakePicture, so the
  * app needs no CAMERA permission. Suggestion: move to CameraX for a live, in-app scanning preview.
+ *
+ * <p>Every analysed photo is saved to the scan history by {@link SaveScanTask} (an AsyncTask);
+ * the History button opens {@link ScanHistoryActivity}.
  */
 public class ScanActivity extends BaseActivity {
 
     private static final String STATE_PHOTO_URI = "photo_uri";
+    private static final String STATE_SCAN_ID = "scan_id";
     private static final int MAX_IMAGE_DIMENSION = 1280;
 
     private final ExecutorService ioExecutor = Executors.newSingleThreadExecutor();
 
     private PantryRepository pantryRepository;
+    private ScanHistoryRepository historyRepository;
+    /** History row of the scan on screen, or -1 if none has been saved yet. */
+    private long currentScanId = -1;
+    /** Ingredients added before SaveScanTask finished; recorded once it has an id. */
+    private final List<String> pendingAdded = new ArrayList<>();
+    private SaveScanTask saveTask;
     private IngredientDetector detector;
     private Uri pendingPhotoUri;
 
@@ -84,9 +98,11 @@ public class ScanActivity extends BaseActivity {
         if (savedInstanceState != null) {
             String saved = savedInstanceState.getString(STATE_PHOTO_URI);
             pendingPhotoUri = saved != null ? Uri.parse(saved) : null;
+            currentScanId = savedInstanceState.getLong(STATE_SCAN_ID, -1);
         }
 
         pantryRepository = new PantryRepository(this);
+        historyRepository = new ScanHistoryRepository(this);
         detector = new IngredientDetector(new RecipeRepository(this).getAllIngredientNames());
 
         preview = findViewById(R.id.scan_preview);
@@ -103,6 +119,8 @@ public class ScanActivity extends BaseActivity {
                         .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE)
                         .build()));
         addSelectedButton.setOnClickListener(v -> addSelected());
+        findViewById(R.id.btn_scan_history).setOnClickListener(v ->
+                startActivity(new Intent(this, ScanHistoryActivity.class)));
         findViewById(R.id.btn_manual_add).setOnClickListener(v -> addManual());
         manualInput.setOnEditorActionListener((v, actionId, event) -> {
             if (actionId == EditorInfo.IME_ACTION_DONE) {
@@ -129,11 +147,16 @@ public class ScanActivity extends BaseActivity {
         if (pendingPhotoUri != null) {
             outState.putString(STATE_PHOTO_URI, pendingPhotoUri.toString());
         }
+        outState.putLong(STATE_SCAN_ID, currentScanId);
     }
 
     @Override
     protected void onDestroy() {
         super.onDestroy();
+        if (saveTask != null) {
+            // Don't cancel: the scan should still be saved. The task only holds a WeakReference.
+            saveTask = null;
+        }
         detector.close();
         ioExecutor.shutdown();
     }
@@ -166,6 +189,7 @@ public class ScanActivity extends BaseActivity {
                             if (isDestroyed()) return;
                             showLoading(false);
                             showCandidates(candidates);
+                            saveToHistory(candidates);
                         }
 
                         @Override
@@ -225,6 +249,37 @@ public class ScanActivity extends BaseActivity {
             return;
         }
         showAdded(pantryRepository.addAll(selected));
+        recordAdded(selected);
+    }
+
+    /** Starts a new history entry for the scan just shown. */
+    private void saveToHistory(List<IngredientDetector.Candidate> candidates) {
+        List<String> names = new ArrayList<>();
+        for (IngredientDetector.Candidate c : candidates) {
+            names.add(c.getName());
+        }
+        currentScanId = -1;
+        pendingAdded.clear();
+        saveTask = new SaveScanTask(this, historyRepository, names);
+        saveTask.execute();
+    }
+
+    private void recordAdded(List<String> names) {
+        if (currentScanId > 0) {
+            historyRepository.markAdded(currentScanId, names);
+        } else if (saveTask != null) {
+            pendingAdded.addAll(names); // the scan isn't saved yet: record when it is
+        }
+    }
+
+    /** Called on the main thread once SaveScanTask has stored the scan. */
+    private void onScanSaved(long scanId) {
+        saveTask = null;
+        currentScanId = scanId;
+        if (!pendingAdded.isEmpty()) {
+            historyRepository.markAdded(scanId, pendingAdded);
+            pendingAdded.clear();
+        }
     }
 
     private void addManual() {
@@ -241,5 +296,39 @@ public class ScanActivity extends BaseActivity {
         Snackbar.make(findViewById(R.id.main), getString(R.string.scan_added, count), Snackbar.LENGTH_LONG)
                 .setAction(R.string.see_recipes, v -> startActivity(RecipeListActivity.newIntent(this, false)))
                 .show();
+    }
+
+    /**
+     * Saves a scan to the history on a background thread, so the screen never waits for the
+     * database. Static with a WeakReference so it can't leak the activity; the scan is saved even
+     * if the user leaves first. (AsyncTask is deprecated in newer Android versions but is required
+     * by the course.)
+     */
+    @SuppressWarnings("deprecation")
+    private static class SaveScanTask extends AsyncTask<Void, Void, Long> {
+
+        private final WeakReference<ScanActivity> activityRef;
+        private final ScanHistoryRepository repository;
+        private final List<String> detected;
+        private final long createdAt = System.currentTimeMillis();
+
+        SaveScanTask(ScanActivity activity, ScanHistoryRepository repository, List<String> detected) {
+            activityRef = new WeakReference<>(activity);
+            this.repository = repository;
+            this.detected = detected;
+        }
+
+        @Override
+        protected Long doInBackground(Void... unused) {
+            return repository.insert(detected, createdAt);
+        }
+
+        @Override
+        protected void onPostExecute(Long scanId) {
+            ScanActivity activity = activityRef.get();
+            if (activity != null && !activity.isDestroyed()) {
+                activity.onScanSaved(scanId);
+            }
+        }
     }
 }
