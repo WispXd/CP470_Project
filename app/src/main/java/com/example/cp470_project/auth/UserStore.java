@@ -19,8 +19,6 @@ import org.json.JSONObject;
  *
  * <p>Each account is one entry: key {@code user_<username>} → JSON with the profile, salt and
  * password hash. The key {@code current_user} holds who is signed in.
- *
- * <p>To move to a database or a server later, only this class needs to change.
  */
 public class UserStore {
 

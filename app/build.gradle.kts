@@ -52,6 +52,7 @@ dependencies {
     implementation(libs.fragment)   // ReviewDialog is a DialogFragment
     // On-device ingredient recognition (bundled model, works offline)
     implementation(libs.mlkit.image.labeling)
+    implementation(libs.mlkit.text.recognition) // reads package labels; model bundled, works offline
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.test.runner)

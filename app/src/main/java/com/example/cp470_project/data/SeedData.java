@@ -8,7 +8,8 @@ import java.util.List;
 
 /**
  * Starter recipes inserted when the database is first created.
- * Suggestion: later replace/augment with a recipe API (e.g. Spoonacular or TheMealDB).
+ * Maybe if time: later replace/augment with a recipe API (e.g. Spoonacular or TheMealDB).
+ *
  * Note: "halal" here means "halal-friendly" (no pork/alcohol); meat must still be halal-certified.
  */
 final class SeedData {

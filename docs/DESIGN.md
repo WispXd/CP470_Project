@@ -80,11 +80,12 @@ flowchart TB
 | | `RecipeFilter` | Cuisine, difficulty, time, diet, favourites, ready-to-cook |
 | | `VoiceCommandParser`, `StepTimerParser` | Speech → command; "20 minutes" → timer |
 | | `PantryUsage` | Which recipes use a pantry ingredient |
+| | `LabelTextMatcher` | Ingredients named in package text, incl. French labels and common brands |
 | | `AccountValidator`, `PasswordHasher` | Username/password/email rules; salted SHA-256 password hashes |
 | `data` | `DatabaseHelper`, `SeedData` | Schema (6 tables, cascading FKs; version 2 adds `scans`), 12 starter recipes |
 | | `PantryRepository`, `RecipeRepository`, `ScanHistoryRepository` | CRUD, rename, favourites, reviews, scan history |
 | `auth` | `LoginActivity`, `RegisterActivity`, `ProfileActivity`, `UserStore`, `AuthMessages` | Sign in/up/out, profile; accounts kept in SharedPreferences (no database yet) |
-| `scan` | `ScanActivity`, `IngredientDetector`, `ImageUtils` | Capture → downsample → label → confirm; saves each scan (AsyncTask) |
+| `scan` | `ScanActivity`, `IngredientDetector`, `ImageUtils` | Capture → downsample → label the image and read the package text (ML Kit, on device) → confirm; saves each scan (AsyncTask) |
 | | `ScanHistoryActivity`, `ScanHistoryAdapter`, `ScanDetailFragment`, `ScanFormatter` | Past scans: ListView (AsyncTask), details fragment, custom clear dialog |
 | `pantry` | `PantryActivity`, `PantryAdapter` | Pantry ListView (AsyncTask), add/remove/clear |
 | | `PantryItemActivity`, `PantryItemFragment`, `RenameIngredientDialog` | Ingredient details, recipes using it, custom rename dialog |
